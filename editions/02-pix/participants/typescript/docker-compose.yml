@@ -13,7 +13,6 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    restart: unless-stopped
     deploy:
       resources:
         limits:
@@ -29,9 +28,9 @@ services:
       - POSTGRES_PASSWORD=rinha
       - POSTGRES_DB=rinha
     volumes:
-      - ${EDITION_PATH:-../..}/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ${EDITION_PATH:-../..}/init.sql:/docker-entrypoint-initdb.d/init.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U rinha -d rinha"]
+      test: ["CMD-SHELL", "pg_isready -U rinha"]
       interval: 2s
       timeout: 5s
       retries: 10
